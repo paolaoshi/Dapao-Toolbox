@@ -67,7 +67,7 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "DapaoLoadFolderImages": "🦁文件夹加载图像@炮老师的小课堂",
     "DapaoSafeSaveImage": "😶‍🌫️安全保存图像@炮老师的小课堂",
     "DapaoSavePSD": "🐋保存为PSD@炮老师的小课堂",
-    "DapaoImageRatioLimitNode": "🫎图像比尺寸限定@炮老师的小课堂",
+    "DapaoImageRatioLimitNode": "🫎图像尺寸与比例限定@炮老师的小课堂",
     "DapaoBatchImageResize": "🐣批量文件尺寸修改@炮老师的小课堂",
     "DapaoImageCompressionNode": "🦖画质无损压缩@炮老师的小课堂",
     "DapaoRandomPromptLineExtractNode": "🐧随机提示词行提取@炮老师的小课堂",
@@ -102,3 +102,19 @@ NODE_DISPLAY_NAME_MAPPINGS["DapaoHemGuide"] = "👖 下摆版型与轮廓预览@
 from .dapao_outfit_pose_contract import DapaoOutfitPoseContract
 NODE_CLASS_MAPPINGS["DapaoOutfitPoseContract"] = DapaoOutfitPoseContract
 NODE_DISPLAY_NAME_MAPPINGS["DapaoOutfitPoseContract"] = "姿势取景约束 · 双向近景优先"
+
+from . import manga_project
+NODE_CLASS_MAPPINGS.update(manga_project.NODE_CLASS_MAPPINGS)
+NODE_DISPLAY_NAME_MAPPINGS.update(manga_project.NODE_DISPLAY_NAME_MAPPINGS)
+
+from .dapao_video_compare import DapaoVideoCompare
+NODE_CLASS_MAPPINGS["DapaoVideoCompare"] = DapaoVideoCompare
+NODE_DISPLAY_NAME_MAPPINGS["DapaoVideoCompare"] = "🎞️ 视频对比@炮老师小课堂"
+from . import dapao_video_compare_export
+
+from .portrait_photo_options import DapaoPortraitFraming, DapaoPortraitPhotoOptions
+NODE_CLASS_MAPPINGS["DapaoPortraitPhotoOptions"] = DapaoPortraitPhotoOptions
+NODE_DISPLAY_NAME_MAPPINGS["DapaoPortraitPhotoOptions"] = "📷 人像拍摄多选@炮老师小课堂"
+
+NODE_CLASS_MAPPINGS["DapaoPortraitFraming"] = DapaoPortraitFraming
+NODE_DISPLAY_NAME_MAPPINGS["DapaoPortraitFraming"] = "主图人脸位置与占比"
