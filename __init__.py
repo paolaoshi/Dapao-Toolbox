@@ -118,3 +118,13 @@ NODE_DISPLAY_NAME_MAPPINGS["DapaoPortraitPhotoOptions"] = "📷 人像拍摄多�
 
 NODE_CLASS_MAPPINGS["DapaoPortraitFraming"] = DapaoPortraitFraming
 NODE_DISPLAY_NAME_MAPPINGS["DapaoPortraitFraming"] = "主图人脸位置与占比"
+
+from .dapao_video_edit_settings import DapaoVideoEditSettings
+NODE_CLASS_MAPPINGS["DapaoVideoEditSettings"] = DapaoVideoEditSettings
+NODE_DISPLAY_NAME_MAPPINGS["DapaoVideoEditSettings"] = "视频选区与输出设置@炮老师小课堂"
+from .dapao_segment_plan import DapaoSegmentWindow
+NODE_CLASS_MAPPINGS["DapaoSegmentWindow"] = DapaoSegmentWindow
+NODE_DISPLAY_NAME_MAPPINGS["DapaoSegmentWindow"] = "读取当前分段范围@炮老师小课堂"
+from .dapao_segment_plan import DapaoShotOverview, DapaoReviewedPlan
+NODE_CLASS_MAPPINGS.update(DapaoShotOverview=DapaoShotOverview,DapaoReviewedPlan=DapaoReviewedPlan)
+NODE_DISPLAY_NAME_MAPPINGS.update(DapaoShotOverview="原片时间联系表",DapaoReviewedPlan="智能切点复核与执行计划")
