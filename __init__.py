@@ -128,3 +128,44 @@ NODE_DISPLAY_NAME_MAPPINGS["DapaoSegmentWindow"] = "读取当前分段范围@炮
 from .dapao_segment_plan import DapaoShotOverview, DapaoReviewedPlan
 NODE_CLASS_MAPPINGS.update(DapaoShotOverview=DapaoShotOverview,DapaoReviewedPlan=DapaoReviewedPlan)
 NODE_DISPLAY_NAME_MAPPINGS.update(DapaoShotOverview="原片时间联系表",DapaoReviewedPlan="智能切点复核与执行计划")
+
+from .dapao_product_references import DapaoProductReferences
+NODE_CLASS_MAPPINGS["DapaoProductReferences"] = DapaoProductReferences
+NODE_DISPLAY_NAME_MAPPINGS["DapaoProductReferences"] = "电商产品视图与参考分配@炮老师的小课堂"
+
+from .dapao_ad_sound import DapaoAdCopy, DapaoAdMix
+NODE_CLASS_MAPPINGS.update(DapaoAdCopy=DapaoAdCopy,DapaoAdMix=DapaoAdMix)
+NODE_DISPLAY_NAME_MAPPINGS.update(DapaoAdCopy="电商广告台词分离@炮老师的小课堂",DapaoAdMix="电商广告混音@炮老师的小课堂")
+
+from .dapao_product_references import DapaoAdGuideFade
+NODE_CLASS_MAPPINGS["DapaoAdGuideFade"] = DapaoAdGuideFade
+NODE_DISPLAY_NAME_MAPPINGS["DapaoAdGuideFade"] = "电商白模独立衰减@炮老师的小课堂"
+
+from .dapao_ad_intent import DapaoAdIntent
+NODE_CLASS_MAPPINGS["DapaoAdIntent"] = DapaoAdIntent
+NODE_DISPLAY_NAME_MAPPINGS["DapaoAdIntent"] = "电商需求识别与精准锁定@炮老师的小课堂"
+
+from .dapao_ad_sound import DapaoAdSoundOptions, DapaoAdVoiceDirector, DapaoAdAdaptiveMix
+NODE_CLASS_MAPPINGS.update(DapaoAdSoundOptions=DapaoAdSoundOptions,DapaoAdVoiceDirector=DapaoAdVoiceDirector,DapaoAdAdaptiveMix=DapaoAdAdaptiveMix)
+NODE_DISPLAY_NAME_MAPPINGS.update(DapaoAdSoundOptions="电商声音偏好@炮老师的小课堂",DapaoAdVoiceDirector="电商声画调度@炮老师的小课堂",DapaoAdAdaptiveMix="电商智能混音@炮老师的小课堂")
+
+from .dapao_k6_video import DapaoK6VideoUpscale
+NODE_CLASS_MAPPINGS["DapaoK6VideoUpscale"] = DapaoK6VideoUpscale
+NODE_DISPLAY_NAME_MAPPINGS["DapaoK6VideoUpscale"] = "大炮 Kandinsky 6 成片放大"
+
+from .dapao_tela_h3 import DapaoTelaControl, DapaoTelaInputs, DapaoTelaReferences, DapaoTelaSlotSwitches
+NODE_CLASS_MAPPINGS["DapaoTelaSlotSwitches"] = DapaoTelaSlotSwitches
+NODE_DISPLAY_NAME_MAPPINGS["DapaoTelaSlotSwitches"] = "Tela H3 · 参考素材开关"
+NODE_CLASS_MAPPINGS.update(DapaoTelaControl=DapaoTelaControl, DapaoTelaInputs=DapaoTelaInputs,
+                           DapaoTelaReferences=DapaoTelaReferences)
+NODE_DISPLAY_NAME_MAPPINGS.update(DapaoTelaControl="Tela H3 · 生成模式与素材",
+                                  DapaoTelaInputs="Tela H3 · 素材分配",
+                                  DapaoTelaReferences="Tela H3 · 多模态参考")
+
+from . import dapao_tela_sampler
+NODE_CLASS_MAPPINGS.update(dapao_tela_sampler.NODE_CLASS_MAPPINGS)
+NODE_DISPLAY_NAME_MAPPINGS.update(dapao_tela_sampler.NODE_DISPLAY_NAME_MAPPINGS)
+
+from . import dapao_h3_studio
+NODE_CLASS_MAPPINGS.update(dapao_h3_studio.NODE_CLASS_MAPPINGS)
+NODE_DISPLAY_NAME_MAPPINGS.update(dapao_h3_studio.NODE_DISPLAY_NAME_MAPPINGS)
