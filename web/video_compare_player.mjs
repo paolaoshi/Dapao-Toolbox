@@ -193,7 +193,13 @@ export function createPlayer(state, actions) {
         v.addEventListener("canplay",resumeWhenReady);
         v.addEventListener("seeked",resumeWhenReady);
         v.addEventListener("ended",stopAtEnd);
-        v.addEventListener("error",()=>{if(urls[i]){pause();stateMessage.textContent="视频加载失败，请检查文件或重新选择。";}});
+        v.addEventListener("error",async()=>{
+            const failed=urls[i];
+            if(!failed)return;
+            pause(); stateMessage.textContent="正在尝试创建兼容预览…";
+            const ok=await actions.fallback?.(records[i]);
+            if(!ok&&failed===urls[i])stateMessage.textContent="视频无法预览，请检查文件或重新选择。";
+        });
     });
     const visibility=()=>{if(document.hidden)pause();};
     document.addEventListener("visibilitychange",visibility);document.addEventListener("fullscreenchange",layout);

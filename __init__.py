@@ -169,3 +169,15 @@ NODE_DISPLAY_NAME_MAPPINGS.update(dapao_tela_sampler.NODE_DISPLAY_NAME_MAPPINGS)
 from . import dapao_h3_studio
 NODE_CLASS_MAPPINGS.update(dapao_h3_studio.NODE_CLASS_MAPPINGS)
 NODE_DISPLAY_NAME_MAPPINGS.update(dapao_h3_studio.NODE_DISPLAY_NAME_MAPPINGS)
+
+from . import dapao_white_previs_clip
+NODE_CLASS_MAPPINGS.update(dapao_white_previs_clip.NODE_CLASS_MAPPINGS)
+NODE_DISPLAY_NAME_MAPPINGS.update(dapao_white_previs_clip.NODE_DISPLAY_NAME_MAPPINGS)
+
+from . import dapao_video_timeline
+NODE_CLASS_MAPPINGS.update(dapao_video_timeline.NODE_CLASS_MAPPINGS)
+NODE_DISPLAY_NAME_MAPPINGS.update(dapao_video_timeline.NODE_DISPLAY_NAME_MAPPINGS)
+
+from . import dapao_white_studio
+NODE_CLASS_MAPPINGS.update(dapao_white_studio.NODE_CLASS_MAPPINGS)
+NODE_DISPLAY_NAME_MAPPINGS.update(dapao_white_studio.NODE_DISPLAY_NAME_MAPPINGS)

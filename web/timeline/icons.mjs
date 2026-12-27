@@ -1,0 +1,37 @@
+// Small stroked controls used inside the editor's shadow tree.
+const paths={
+ logo:"M3 5h6l-2 14H1zM12 5h11l-2 14H10zM16 10l3 2-3 2z",
+ plus:"M12 5v14M5 12h14", x:"M5 5l14 14M19 5L5 19",check:"M4 12l5 5L20 6",
+ upload:"M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5",
+ save:"M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5",
+ video:"M3 5h13v14H3zM16 10l5-3v10l-5-3",
+ note:"M9 17V5l11-2v12M9 9l11-2M9 17a3.5 2.5 0 1 1-7 0 3.5 2.5 0 1 1 7 0M20 15a3.5 2.5 0 1 1-7 0 3.5 2.5 0 1 1 7 0",
+ sound:"M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q6 7 0 14",
+ mute:"M3 9h4l5-4v14l-5-4H3zM16 9l6 6m-6 0 6-6",
+ undo:"M9 5 3 11l6 6M3 11h11q7 0 7 8",redo:"M15 5l6 6-6 6M21 11H10q-7 0-7 8",
+ split:"M4 5h6v14H4zm10 0h6v14h-6zM12 2v20",
+ cut:"M9 6a3 3 0 1 1-6 0 3 3 0 1 1 6 0M9 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M8 8l13 12M8 16 21 4",
+ trash:"M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7",
+ copy:"M9 9h12v12H9zM5 15H3V3h12v2",
+ play:"M6 4v16l14-8Z",pause:"M7 4h3v16H7zm7 0h3v16h-3Z",
+ prev:"M5 5v14M19 5 8 12l11 7Z",next:"M19 5v14M5 5l11 7-11 7Z",
+ fit:"M3 4v16M21 4v16M6 12h12m-9-3-3 3 3 3m6-6 3 3-3 3",
+ full:"M3 9V3h6M15 3h6v6m0 6v6h-6m-6 0H3v-6",
+ crop:"M6 2v16h16M2 6h16v16", zoom:"M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6",
+ minus:"M4 12h16",snap:"M4 4v9a8 8 0 0 0 16 0V4h-5v9a3 3 0 0 1-6 0V4zM4 9h5m6 0h5",
+ flag:"M5 21V4h13l-3 5 3 5H5",book:"M3 5h18v14H3zM7 9h.1m3 0h.1m3 0h.1m3 0h.1M7 12h.1m3 0h.1m3 0h.1m3 0h.1M8 15h8",
+ rotate:"M21 7h-6V1M20 7a9 9 0 1 0 1 8",mirror:"M12 3v18M9 5 2 18h7zM15 5l7 13h-7z",
+ scene:"M3 6h18v12H3zM8 6v12M16 6v12M2 3h4m3 0h5m3 0h5",
+ reset:"M3 4v6h6M4 9a8.5 8.5 0 1 1 1 8",
+ swap:"M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4",
+ bars:"M3 9v6M7 5v14m5-17v20m5-16v12m4-9v6",
+ clip:"M4 5h16v14H4zM4 9h16M4 15h16M8 5v4m8-4v4M8 15v4m8-4v4",
+ loop:"M4 11V7h15l-3-3m3 3-3 3m4 3v4H5l3-3m-3 3 3 3",
+ eye:"M2 12Q12-2 22 12 12 26 2 12zm13 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0",
+ dots:"M5 11v2m7-2v2m7-2v2", left:"M15 5l-7 7 7 7", right:"M9 5l7 7-7 7",
+ folder:"M3 5h7l2 2h9v12H3z", clock:"M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6v6l4 2",
+ enter:"M9 4H5v16h4m-2-8h14m-5-5 5 5-5 5",exit:"M15 4h4v16h-4M3 12h14m-5-5 5 5-5 5",
+};
+export const icon=(name,size=17)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="${["play","pause"].includes(name)?"currentColor":"none"}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]||paths.plus}"/></svg>`;
+export const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+export const btn=(action,name,label="",hint="",style="")=>`<button type="button" data-act="${action}" class="${style}${label?"":" square"}" title="${esc(hint||label)}" aria-label="${esc(hint||label)}">${name?icon(name):""}${label?`<span>${label}</span>`:""}</button>`;
